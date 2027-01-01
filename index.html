@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch | Movie Recommendation Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">CINE<span>MATCH</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR NEXT FAVORITE MOVIE STARTS HERE</p>
+
+        <h1>Find films.<br>Feel <span>something.</span></h1>
+
+        <p class="hero-description">
+          Discover movies, explore genres and find your next cinematic experience.
+        </p>
+
+        <a class="primary-button" href="#movies">Explore Movies ↗</a>
+      </div>
+
+      <div class="hero-decoration" aria-hidden="true">CINEMA</div>
+    </section>
+
+    <!-- Movies Section -->
+    <section class="section" id="movies">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Explore Movies</h2>
+        </div>
+
+        <span id="movie-count" class="muted"></span>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="toolbar">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search by movie name..."
+          aria-label="Search movies"
+        >
+
+        <select id="genre-filter" aria-label="Filter by genre">
+          <option value="All">All genres</option>
+          <option>Action</option>
+          <option>Adventure</option>
+          <option>Animation</option>
+          <option>Comedy</option>
+          <option>Crime</option>
+          <option>Drama</option>
+          <option>Fantasy</option>
+          <option>Horror</option>
+          <option>Romance</option>
+          <option>Sci-Fi</option>
+          <option>Thriller</option>
+        </select>
+
+        <select id="language-filter" aria-label="Filter by language">
+          <option value="All">All languages</option>
+          <option value="English">English</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Malayalam">Malayalam</option>
+          <option value="Kannada">Kannada</option>
+          <option value="Korean">Korean</option>
+          <option value="Japanese">Japanese</option>
+        </select>
+
+        <select id="year-filter" aria-label="Filter by release year">
+          <option value="All">All release years</option>
+          <option value="2020">2020 onwards</option>
+          <option value="2010">2010 onwards</option>
+          <option value="2000">2000 onwards</option>
+          <option value="1990">1990 onwards</option>
+        </select>
+
+        <select id="sort-filter" aria-label="Sort movies">
+          <option value="default">Default order</option>
+          <option value="rating">Highest rated</option>
+          <option value="year">Newest first</option>
+          <option value="title">Name A–Z</option>
+        </select>
+      </div>
+
+      <div id="movie-grid" class="movie-grid"></div>
+
+      <p id="empty-message" class="empty-message" hidden>
+        No movies found. Try different search or filter options.
+      </p>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="section recommendation-section" id="recommendations">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PICKED FOR YOUR TASTE</p>
+          <h2>Recommendations</h2>
+        </div>
+      </div>
+
+      <div class="preference-bar">
+        <label for="favorite-genre">Choose your favorite genre:</label>
+
+        <select id="favorite-genre">
+          <option value="Action">Action</option>
+          <option value="Drama">Drama</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Thriller">Thriller</option>
+          <option value="Romance">Romance</option>
+          <option value="Animation">Animation</option>
+        </select>
+
+        <button id="recommend-button" class="primary-button" type="button">
+          Find Movies
+        </button>
+      </div>
+
+      <h3 class="subheading">Based on your genre</h3>
+      <div id="genre-recommendations" class="movie-grid"></div>
+
+      <h3 class="subheading">Highly rated movies</h3>
+      <div id="top-recommendations" class="movie-grid"></div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section reviews-section" id="reviews">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SHARE YOUR THOUGHTS</p>
+          <h2>Ratings &amp; Reviews</h2>
+        </div>
+      </div>
+
+      <form id="review-form" class="review-form">
+        <label for="review-movie">Select a movie</label>
+        <select id="review-movie" required></select>
+
+        <label for="review-rating">Your rating (1–5)</label>
+        <select id="review-rating" required>
+          <option value="5">★★★★★ — 5</option>
+          <option value="4">★★★★☆ — 4</option>
+          <option value="3">★★★☆☆ — 3</option>
+          <option value="2">★★☆☆☆ — 2</option>
+          <option value="1">★☆☆☆☆ — 1</option>
+        </select>
+
+        <label for="review-text">Your review</label>
+        <textarea
+          id="review-text"
+          rows="4"
+          maxlength="300"
+          placeholder="What did you think of this movie?"
+          required
+        ></textarea>
+
+        <button class="primary-button" type="submit">
+          Submit Review
+        </button>
+
+        <p id="review-status" role="status" class="muted"></p>
+      </form>
+
+      <h3 class="subheading">Community reviews</h3>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a class="logo" href="#">CINE<span>MATCH</span></a>
+    <p>A movie discovery project built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

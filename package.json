@@ -1,0 +1,18 @@
+{
+  "name": "movie-rec-db",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neo4j database package for the Movie Recommendation System: migrations, seed data, query catalogue, tests",
+  "main": "queries/index.js",
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "setup": "node scripts/migrate.js && node scripts/seed.js",
+    "reset": "node scripts/reset.js --yes",
+    "test": "node scripts/test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "neo4j-driver": "^5.28.0"
+  }
+}
