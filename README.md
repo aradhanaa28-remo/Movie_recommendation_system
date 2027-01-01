@@ -1,109 +1,64 @@
-# Database Documentation Index
+# CineMatch: A Movie Recommendation System
 
-Start with SETUP.md, then read in this order:
+## Abstract
+CineMatch is a web-based movie recommendation system that enables users to browse, search and review movies. The application uses Neo4j, a graph database, to represent movies and their related entities as connected data, and exposes this data through a REST API built with Node.js and Express.
 
-1. SETUP.md: run the database in 5 commands
-2. CONVENTIONS.md: the fixed decisions (ids, dates, rating scale, sample data)
-3. MODEL.md and DATA_DICTIONARY.md: what is stored
-4. QUERY_CATALOGUE.md and `db/queries/`: every query, with parameters and return shapes
-5. API_TO_QUERY_MAP.md: which query serves which endpoint and screen
-6. BACKEND_HANDOFF.md: rules the backend must follow when calling the database
-7. CHANGE_PROCESS.md: how to request changes
-8. KNOWN_LIMITATIONS.md, COMPARATIVE_ANALYSIS.md, TEST_REPORT.md, HANDOVER_CHECKLIST.md
+## Objectives
+- To provide a simple interface for discovering movies.
+- To model movie data and its relationships using a graph database.
+- To offer recommendations based on genre and rating.
 
-Movie Recommendation System
+## Features
+- Searching of movies by title
+- Filtering by genre and sorting by rating, year or title
+- Genre-based and top-rated recommendations
+- Viewing and submission of movie reviews
+- Retrieval of movie awards through the API
 
-Project Overview
+## Technology Stack
 
-The Movie Recommendation System is a web-based application designed to help users discover movies based on their preferences. The platform allows users to search for movies and explore them using different filters such as language, genre, and release year.
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | Neo4j (Cypher Query Language) |
 
-The system also provides information about actors, movie details, user ratings, and reviews, making it easier for users to explore and choose movies.
+## Project Structure
 
-Features
+```
+frontend/   User interface
+backend/    REST API server
+db/         Migrations, seed data, queries and tests
+docs/       Database documentation
+```
 
-Movie Search: Search for movies using their titles.
+## Installation and Execution
 
-Genre Filtering: Browse movies based on different genres.
+### Prerequisites
+- Node.js
+- Neo4j (through Docker or Neo4j Aura)
 
-Language Filtering: Filter movies according to language.
+### Procedure
+1. Create a `.env` file based on `.env.example` and enter the database credentials.
+2. If using Docker, start the database:
+   ```
+   docker compose up -d
+   ```
+3. Initialize the database:
+   ```
+   cd db
+   npm install
+   npm run setup
+   cd ..
+   ```
+4. Start the backend server:
+   ```
+   npm install
+   node backend/server.js
+   ```
+5. Open `frontend/index.html` using the Live Server extension.
 
-Year Filtering: Find movies based on their release year.
-
-Actor Information: Explore actors associated with movies.
-
-User Reviews: Users can view and submit movie reviews.
-
-Rating System: Users can rate movies and view ratings.
-
-Database Integration: Stores movie information, user details, ratings, and reviews.
-
-Technologies Used
-
-Frontend: HTML, CSS, JavaScript
-
-Backend: Node.js
-
-Database: SQL
-
-Version Control: Git and GitHub
-
-Project Structure
-
-Movie_recommendation_system/
-│
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── backend/
-│   └── server.js
-│
-├── db/
-│   ├── Database scripts
-│   ├── Queries
-│   └── Seed data
-│
-├── docs/
-│   └── Database documentation
-│
-├── package.json
-├── package-lock.json
-├── docker-compose.yml
-├── .gitignore
-├── .env.example
-└── README.md
-
-Installation and Setup
-
-1. Clone the Repository
-
-git clone https://github.com/aradhanaa28-remo/Movie_recommendation_system.git
-
-2. Navigate to the Project Directory
-
-cd Movie_recommendation_system
-
-3. Install Dependencies
-
-npm install
-
-4. Configure Environment Variables
-
-Create a .env file using .env.example and configure the required database and application settings.
-
-5. Start the Application
-
-Run the appropriate backend start command configured in package.json.
-
-Future Enhancements
-
-Implement personalized movie recommendations.
-
-Add advanced search and filtering options.
-
-Improve the user interface and experience.
-
-Introduce watchlists and favourite movie collections.
-
-Enhance recommendation accuracy based on user ratings and preferences.
+## Future Enhancements
+- Integration of the hybrid recommendation queries with the application
+- User authentication
+- Watchlist management
